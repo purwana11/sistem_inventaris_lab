@@ -1,0 +1,17 @@
+RewriteEngine On
+RewriteBase /simlab/
+
+# Arahkan URL proyek ke halaman login aplikasi.
+RewriteRule ^$ public/login [R=302,L]
+
+# Folder ini berisi kode dan konfigurasi, bukan konten web publik.
+RewriteRule ^(app|config|database|storage)(/|$) - [F,L]
+
+Options -Indexes
+
+# Jangan rewrite file/folder yang sudah ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Semua request → public/index.php
+RewriteRule ^(.*)$ public/index.php [QSA,L]
